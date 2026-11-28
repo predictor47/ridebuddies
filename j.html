@@ -26,7 +26,8 @@
   var code = "";
   try { code = decodeURIComponent((location.hash || "").slice(1)).trim(); } catch (e) {}
   var go = document.getElementById("go"), say = document.getElementById("say");
-  var friend = //f(.html)?$/.test(location.pathname);
+  var path = location.pathname;
+  var friend = path.slice(-2) === "/f" || path.slice(-7) === "/f.html";
   if (friend) {
     document.title = "RideBuddies friend invite";
     document.getElementById("title").textContent = "Add me on RideBuddies";
