@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RideBuddies ride invite</title>
+<style>
+  body { margin: 0; background: #10140F; color: #E8EDE2; font: 17px/1.5 system-ui, sans-serif; }
+  main { max-width: 26rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 .75rem; }
+  p { margin: 0 0 1rem; color: #A9B5A2; }
+  a.go { display: block; text-align: center; background: #C8F26B; color: #142100; font-weight: 700;
+         text-decoration: none; padding: 1.1rem; border-radius: 1.6rem; margin: 1.5rem 0; }
+  code { display: block; background: #1A2118; color: #E8EDE2; padding: .9rem 1rem; border-radius: 1rem;
+         font: 600 1.05rem ui-monospace, monospace; word-break: break-all; }
+</style>
+<main>
+  <h1 id="title">You're invited to a ride</h1>
+  <p id="say">Opening RideBuddies&hellip;</p>
+  <a class="go" id="go" href="#">Open RideBuddies</a>
+  <p id="how">If nothing happens, open RideBuddies, tap Invite, then Join a ride, and type this code:</p>
+  <code id="code"></code>
+  <p style="margin-top:1.5rem">No app yet? Ask the rider who sent you this for RideBuddies, install it, then tap the link again.</p>
+</main>
+<script>
+  var code = "";
+  try { code = decodeURIComponent((location.hash || "").slice(1)).trim(); } catch (e) {}
+  var go = document.getElementById("go"), say = document.getElementById("say");
+  var friend = //f(.html)?$/.test(location.pathname);
+  if (friend) {
+    document.title = "RideBuddies friend invite";
+    document.getElementById("title").textContent = "Add me on RideBuddies";
+    document.getElementById("how").textContent =
+      "If nothing happens, open RideBuddies, tap Friends, and type this friend code:";
+    code = code.replace(/[\s-]/g, "").toUpperCase();
+  }
+  var ok = friend ? /^[0-9A-Z]{8}$/.test(code) : (code && code.length <= 64);
+  if (!ok) {
+    say.textContent = "This invite link is incomplete. Ask for it again.";
+    go.style.display = "none";
+  } else {
+    document.getElementById("code").textContent = friend ? code.slice(0, 4) + " " + code.slice(4) : code;
+    var app = "intent://" + (friend ? "friend" : "join") + "/" + encodeURIComponent(code) +
+      "#Intent;scheme=ridebuddies;package=pk.ridetalk;end";
+    go.href = app;
+    setTimeout(function () { location.href = app; }, 300);
+  }
+</script>
+</html>
